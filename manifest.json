@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "LeetPilot:  Smart Guide to LeetCode problems",
+  "version": "1.0",
+  "description": "Injects a Gemini-powered chatbot on LeetCode problem pages.",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": [
+    "https://leetcode.com/problems/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*"],
+      "js": ["content.js"],
+      "css": ["chat.css"]
+    }
+  ],
+  "action": {
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html"
+}
